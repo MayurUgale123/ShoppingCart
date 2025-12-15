@@ -1,0 +1,133 @@
+{
+    "info": {
+        "_postman_id": "847291-shopping-cart-tests",
+        "name": "Shopping Cart API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Calculate Total - Individual Client",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"client\": {\n        \"type\": \"INDIVIDUAL\",\n        \"clientId\": \"IND-001\",\n        \"firstName\": \"John\",\n        \"lastName\": \"Doe\"\n    },\n    \"items\": [\n        {\n            \"product\": \"HIGH_END_PHONE\",\n            \"quantity\": 2\n        },\n        {\n            \"product\": \"LAPTOP\",\n            \"quantity\": 1\n        }\n    ]\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8080/api/v1/cart/calculate",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8080",
+                    "path": [
+                        "api",
+                        "v1",
+                        "cart",
+                        "calculate"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Calculate Total - Professional (High Revenue > 10M)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"client\": {\n        \"type\": \"PROFESSIONAL\",\n        \"clientId\": \"PROF-001\",\n        \"companyName\": \"Tech Corp\",\n        \"vatNumber\": \"DE123456789\",\n        \"registrationNumber\": \"HRB98765\",\n        \"annualRevenue\": 15000000\n    },\n    \"items\": [\n        {\n            \"product\": \"HIGH_END_PHONE\",\n            \"quantity\": 10\n        },\n        {\n            \"product\": \"MID_RANGE_PHONE\",\n            \"quantity\": 20\n        }\n    ]\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8080/api/v1/cart/calculate",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8080",
+                    "path": [
+                        "api",
+                        "v1",
+                        "cart",
+                        "calculate"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Calculate Total - Professional (Low Revenue <= 10M)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"client\": {\n        \"type\": \"PROFESSIONAL\",\n        \"clientId\": \"PROF-002\",\n        \"companyName\": \"Small Biz LLC\",\n        \"registrationNumber\": \"HRB12345\",\n        \"annualRevenue\": 5000000\n    },\n    \"items\": [\n        {\n            \"product\": \"LAPTOP\",\n            \"quantity\": 5\n        }\n    ]\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8080/api/v1/cart/calculate",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8080",
+                    "path": [
+                        "api",
+                        "v1",
+                        "cart",
+                        "calculate"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Error - Invalid Client Type (400)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"client\": {\n        \"type\": \"INVALID_TYPE\",\n        \"clientId\": \"ERR-001\"\n    },\n    \"items\": []\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8080/api/v1/cart/calculate",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8080",
+                    "path": [
+                        "api",
+                        "v1",
+                        "cart",
+                        "calculate"
+                    ]
+                }
+            },
+            "response": []
+        }
+    ]
+}

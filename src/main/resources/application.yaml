@@ -1,0 +1,16 @@
+pricing:
+  thresholds:
+    high-revenue-limit: 10000000 # 10 Million
+  rates:
+    individual:
+      high-end-phone: 1500
+      mid-range-phone: 800
+      laptop: 1200
+    professional-high-rev:
+      high-end-phone: 1000
+      mid-range-phone: 550
+      laptop: 900
+    professional-low-rev:
+      high-end-phone: 1150
+      mid-range-phone: 600
+      laptop: 1000
