@@ -1,0 +1,5 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_OTHER",
+  "summary":  "Comprehensive analysis of the ShoppingCart product covering architecture, technical features, and business domain. Includes 10 detailed technical interview questions (medium to hard difficulty) covering sealed interfaces, records, BigDecimal, Jackson polymorphic deserialization, configuration properties, streams, exception handling, dependency injection, testing strategies, and scalability. Also contains 3 coding challenges and 2 system design questions for senior-level assessment.",
+  "updatedAt":  "2026-01-14T01:49:07.443811200Z"
+}
